@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard | Cryptex Encryption Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='man.css') }}">
+    <script src="{{ url_for('static', filename='styl.js') }}" defer></script>
+</head>
+<body>
+<div class="form-container">
+    <h2>Welcome, {{ username }}</h2>
+    <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+
+    <h3>Encryption</h3>
+    <textarea id="message" placeholder="Enter your message here..."></textarea><br>
+    
+    <select id="algo">
+        <option value="RSA">RSA</option>
+        <option value="AES">AES</option>
+    </select><br>
+    
+    <input type="text" id="recipient" placeholder="Recipient username (optional)">
+    <br>
+    <button onclick="encryptMessage()">Encrypt</button>
+
+    <div class="result-box">
+        <b>Encrypted:</b>
+        <p id="encrypted"></p>
+    </div>
+
+    <h3>Decryption</h3>
+    <textarea id="encrypted_input" placeholder="Paste encrypted text here..."></textarea><br>
+    <select id="algo_decrypt">
+        <option value="RSA">RSA</option>
+        <option value="AES">AES</option>
+    </select><br>
+    <button onclick="decryptMessage()">Decrypt</button>
+
+    <div class="result-box">
+        <b>Decrypted:</b>
+        <p id="decrypted"></p>
+    </div>
+</div>
+</body>
+</html>
